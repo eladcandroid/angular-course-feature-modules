@@ -12,8 +12,30 @@ export interface User {
   providedIn: 'root'
 })
 export class AuthService {
-  private currentUserSubject = new BehaviorSubject<User | null>(null);
-  public currentUser$ = this.currentUserSubject.asObservable();
+  private currentUserSubject: BehaviorSubject<User | null>;
+  public currentUser$: Observable<User | null>;
+
+  constructor() {
+    // Initialize with a default user for development
+    const defaultUser: User = {
+      id: '1',
+      email: 'admin@library.com',
+      name: 'Admin User',
+      role: 'admin'
+    };
+    
+    // Check for saved user or use default
+    const savedUser = localStorage.getItem('currentUser');
+    this.currentUserSubject = new BehaviorSubject<User | null>(
+      savedUser ? JSON.parse(savedUser) : defaultUser
+    );
+    this.currentUser$ = this.currentUserSubject.asObservable();
+    
+    // Save default user if not exists
+    if (!savedUser) {
+      localStorage.setItem('currentUser', JSON.stringify(defaultUser));
+    }
+  }
 
   login(email: string, password: string): Observable<User> {
     // Simulate API call
@@ -27,7 +49,8 @@ export class AuthService {
         };
         this.currentUserSubject.next(user);
         localStorage.setItem('currentUser', JSON.stringify(user));
-        observer.next(user);        observer.complete();
+        observer.next(user);
+        observer.complete();
       }, 1000);
     });
   }
