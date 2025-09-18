@@ -2,12 +2,12 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { NewLoanComponent } from './components/new-loan/new-loan.component';
 import { ReturnsComponent } from './components/returns/returns.component';
-import { AuthGuard } from '@app/core/guards/auth.guard';
+// import { AuthGuard } from '@app/core/guards/auth.guard';
 
 const routes: Routes = [
   {
     path: '',
-    canActivate: [AuthGuard],
+    // canActivate: [AuthGuard], // Temporarily disabled for development
     children: [
       {
         path: 'new',
