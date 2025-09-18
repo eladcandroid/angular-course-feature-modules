@@ -10,6 +10,7 @@ import { Component } from '@angular/core';
           <a routerLink="/books" routerLinkActive="active">Books</a>
           <a routerLink="/members" routerLinkActive="active">Members</a>
           <a routerLink="/lending" routerLinkActive="active">Lending</a>
+          <a routerLink="/books/patterns-demo" routerLinkActive="active">Design Patterns Demo</a>
         </nav>
       </header>
       <main class="app-content">
