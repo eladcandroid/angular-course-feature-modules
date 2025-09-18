@@ -16,8 +16,7 @@ export class AuthService {
   public currentUser$: Observable<User | null>;
 
   constructor() {
-    // Check for saved user or create default user for development
-    const savedUser = localStorage.getItem('currentUser');
+    // Initialize with a default user for development
     const defaultUser: User = {
       id: '1',
       email: 'admin@library.com',
@@ -25,8 +24,11 @@ export class AuthService {
       role: 'admin'
     };
     
-    // Initialize with default user for development
-    this.currentUserSubject = new BehaviorSubject<User | null>(savedUser ? JSON.parse(savedUser) : defaultUser);
+    // Check for saved user or use default
+    const savedUser = localStorage.getItem('currentUser');
+    this.currentUserSubject = new BehaviorSubject<User | null>(
+      savedUser ? JSON.parse(savedUser) : defaultUser
+    );
     this.currentUser$ = this.currentUserSubject.asObservable();
     
     // Save default user if not exists
@@ -36,7 +38,8 @@ export class AuthService {
   }
 
   login(email: string, password: string): Observable<User> {
-    // Simulate API call    return new Observable(observer => {
+    // Simulate API call
+    return new Observable(observer => {
       setTimeout(() => {
         const user: User = {
           id: '1',
